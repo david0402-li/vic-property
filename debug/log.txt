@@ -25,18 +25,64 @@ Traceback (most recent call last):
 RuntimeError: HTTP 404 for https://discover.data.vic.gov.au/api/3/action/package_show?id=rental-report-quarterly-moving-annual-rents-by-suburb
 
 [abs] ABS Data API
-  ABS C21_G01_SAL key=3.P_1..SAL.2: 2946 rows
-  SAL population: 2946 suburbs
-  ABS C21_G36_SAL key=.D..SAL.2: 55955 rows
-  SAL dwelling structure: 2945 suburbs
-  ABS C21_G37_SAL key=._T..SAL.2: 35340 rows
-  SAL tenure: 2945 suburbs
-  ABS C21_G02_SAL key=all: 122762 rows
-  SAL census medians via label col Median/Average
-  ABS ABS_ANNUAL_ERP_ASGS2021 key=ERP.SA2..A: 61350 rows
-  SA2 ERP: 522 SA2s
-  ABS C21_T18_SA2 key=all: 636120 rows
-  SA2 dwelling TS: 1569 region-years, categories ['flat', 'house', 'semi', 'tot']
+  ABS C21_G01_SAL key=3.P_1..SAL.2 failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/C21_G01_SAL/3.P_1..SAL.2?format=csvfilewithlabels
+  ABS C21_G01_SAL key=all failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/C21_G01_SAL/all?format=csvfilewithlabels
+Traceback (most recent call last):
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 502, in load_abs
+    df = abs_csv("C21_G01_SAL", f"3.P_1..SAL.{STATE_CODE}")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 470, in abs_csv
+    raise RuntimeError(f"ABS {flow} unavailable")
+RuntimeError: ABS C21_G01_SAL unavailable
+
+  ABS C21_G36_SAL key=.D..SAL.2 failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/C21_G36_SAL/.D..SAL.2?format=csvfilewithlabels
+  ABS C21_G36_SAL key=all failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/C21_G36_SAL/all?format=csvfilewithlabels
+Traceback (most recent call last):
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 512, in load_abs
+    df = abs_csv("C21_G36_SAL", f".D..SAL.{STATE_CODE}")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 470, in abs_csv
+    raise RuntimeError(f"ABS {flow} unavailable")
+RuntimeError: ABS C21_G36_SAL unavailable
+
+  ABS C21_G37_SAL key=._T..SAL.2 failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/C21_G37_SAL/._T..SAL.2?format=csvfilewithlabels
+  ABS C21_G37_SAL key=all failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/C21_G37_SAL/all?format=csvfilewithlabels
+Traceback (most recent call last):
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 528, in load_abs
+    df = abs_csv("C21_G37_SAL", f"._T..SAL.{STATE_CODE}")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 470, in abs_csv
+    raise RuntimeError(f"ABS {flow} unavailable")
+RuntimeError: ABS C21_G37_SAL unavailable
+
+  ABS C21_G02_SAL key=all failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/C21_G02_SAL/all?format=csvfilewithlabels
+Traceback (most recent call last):
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 547, in load_abs
+    df = abs_csv("C21_G02_SAL")
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 470, in abs_csv
+    raise RuntimeError(f"ABS {flow} unavailable")
+RuntimeError: ABS C21_G02_SAL unavailable
+
+  ABS ABS_ANNUAL_ERP_ASGS2021 key=ERP.SA2..A failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/ABS_ANNUAL_ERP_ASGS2021/ERP.SA2..A?format=csvfilewithlabels
+  ABS ABS_ANNUAL_ERP_ASGS2021 key=all failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/ABS_ANNUAL_ERP_ASGS2021/all?format=csvfilewithlabels
+Traceback (most recent call last):
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 570, in load_abs
+    df = abs_csv("ABS_ANNUAL_ERP_ASGS2021", "ERP.SA2..A")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 470, in abs_csv
+    raise RuntimeError(f"ABS {flow} unavailable")
+RuntimeError: ABS ABS_ANNUAL_ERP_ASGS2021 unavailable
+
+  ABS C21_T18_SA2 key=all failed: HTTP 503 for https://data.api.abs.gov.au/rest/data/C21_T18_SA2/all?format=csvfilewithlabels
+Traceback (most recent call last):
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 581, in load_abs
+    df = abs_csv("C21_T18_SA2")
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/vic-property/vic-property/scripts/pipeline.py", line 470, in abs_csv
+    raise RuntimeError(f"ABS {flow} unavailable")
+RuntimeError: ABS C21_T18_SA2 unavailable
+
 [postcodes]
   postcodes: 3344 VIC localities
 [crime]
@@ -48,3 +94,10 @@ counts: {'suburbs': 803, 'rentGroups': 146, 'withRent': 272, 'withRentEst': 500,
 
 ERRORS:
 rent: 本次下载失败，沿用 2026-11-08T22:08Z 的数据
+ABS SAL population: ABS C21_G01_SAL unavailable
+ABS SAL dwellings: ABS C21_G36_SAL unavailable
+ABS SAL tenure: ABS C21_G37_SAL unavailable
+ABS SAL rent: ABS C21_G02_SAL unavailable
+ABS ERP: ABS ABS_ANNUAL_ERP_ASGS2021 unavailable
+ABS T18: ABS C21_T18_SA2 unavailable
+ABS: 本次下载不完整，沿用 2026-12-22T23:10Z 的数据
